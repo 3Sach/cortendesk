@@ -268,6 +268,7 @@ it('adds the device to an address book (device + address_book rw)', function () 
     expect($entry)->not->toBeNull()
         ->and($entry->alias)->toBe('Kiosk 1')
         ->and($entry->note)->toBe('Lobby kiosk')
+        ->and($entry->platform)->toBe('Windows')
         ->and(Crypt::decryptString($entry->password_enc))->toBe('s3cret');
 
     $tag = Tag::where('address_book_id', $book->id)->where('name', 'lobby')->first();

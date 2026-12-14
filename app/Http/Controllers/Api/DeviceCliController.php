@@ -211,7 +211,10 @@ class DeviceCliController extends Controller
         ]);
 
         $entry->hostname = $device->hostname;
-        $entry->platform = $device->platform();
+        // The client's spelling ("Windows", "Mac OS", ...), as the console's own
+        // "add to address book" stores it: the client compares it verbatim, e.g.
+        // it offers "Terminal (Run as administrator)" only for "Windows".
+        $entry->platform = $device->rustdeskPlatform();
         $entry->username = $device->username;
 
         if ($request->filled('address_book_alias')) {
